@@ -1,0 +1,4 @@
+# Persian fine-tuned Whisper via faster-whisper (CTranslate2 int8, CPU friendly)
+faster-whisper>=1.2.1
+requests>=2.32
+av<19  # 19.x dropped metadata_errors, which faster-whisper still passes

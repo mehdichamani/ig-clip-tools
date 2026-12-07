@@ -1,0 +1,13 @@
+{
+  "extractor": {
+    "instagram": {
+      "api": "rest",
+      "videos": true,
+      "audio": false,
+      "sleep-request": [7, 14]
+    }
+  },
+  "downloader": {
+    "ytdl": { "enabled": true }
+  }
+}

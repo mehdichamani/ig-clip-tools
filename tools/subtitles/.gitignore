@@ -1,0 +1,4 @@
+# local artifacts (venv + model + offline Windows wheels)
+venv/
+models/
+wheels/

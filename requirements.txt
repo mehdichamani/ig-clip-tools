@@ -1,0 +1,6 @@
+# gallery-dl for the saved-posts downloader
+gallery-dl>=1.32.22
+# gallery-dl hands Instagram DASH/audio streams to yt-dlp (downloader.ytdl)
+yt-dlp>=2026.11.23
+# SOCKS proxy support (requests[socks]); the proxy can be overridden with IG_PROXY
+PySocks>=1.7.1

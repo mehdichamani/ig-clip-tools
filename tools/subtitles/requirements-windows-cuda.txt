@@ -1,0 +1,11 @@
+# Windows CUDA runtime for CTranslate2 (CUDA 12).
+#
+# Never installed from the internet: bootstrap.ps1 installs these from
+# vendor/wheels/win_amd64. They supply the DLLs that CTranslate2 needs but does
+# not ship:
+#   nvidia-cublas-cu12 -> cublas64_12.dll, cublasLt64_12.dll, cudart64_12.dll
+#   nvidia-cudnn-cu12  -> cudnn64_9.dll
+# bootstrap.ps1 copies them into site-packages/ctranslate2, because CTranslate2
+# only adds its own package folder to the DLL search path.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40

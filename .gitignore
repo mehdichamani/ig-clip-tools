@@ -1,0 +1,31 @@
+# virtualenv
+.venv/
+
+# secrets / session data
+config/cookies.txt
+config/ig_settings.json
+.env
+
+# state & downloaded data
+data/archive.sqlite3
+data/*.json
+data/*.jsonl
+data/export/*.csv
+downloads/
+clips/
+logs/
+
+# offline wheel cache (rebuild with tools/subtitles/make-wheels.ps1 / .sh)
+vendor/wheels/
+
+# data bundles for moving large files between machines (make-data-bundle.sh)
+*.tar.zst
+*.tar.zst.sha256
+*.tar.gz
+*.tar.xz
+*.bundle
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
