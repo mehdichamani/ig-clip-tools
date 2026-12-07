@@ -18,9 +18,9 @@ logs/
 # offline wheel cache (rebuild with tools/subtitles/make-wheels.ps1 / .sh)
 vendor/wheels/
 
-# data bundles for moving large files between machines (make-data-bundle.sh)
+# archives for moving large files between machines (move.sh)
+*.tar
 *.tar.zst
-*.tar.zst.sha256
 *.tar.gz
 *.tar.xz
 *.bundle

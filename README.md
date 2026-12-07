@@ -36,8 +36,7 @@ ig-clip-tools/
 │   ├── _reports/                # گزارش‌ها و لاگ‌های برگشت‌پذیر
 │   └── _trash/                  # کنارگذاشته‌ها
 ├── make-bundle.sh               # ساخت بسته‌ی آفلاین ویندوز
-├── make-data-bundle.sh          # بسته‌ی فایل‌های حجیم (مدل/ویل/سکرت) برای انتقال
-├── restore-data-bundle.sh       # بازگرداندن همان بسته روی سیستم دیگر
+├── move.sh                      # backup/restore فایل‌های خارج از گیت
 ├── README-WINDOWS.md            # راهنمای اجرا روی ویندوز
 ├── requirements.txt             # وابستگی‌های محیط اصلی
 └── setup.sh                     # ساخت venv و نصب وابستگی‌ها
@@ -138,25 +137,26 @@ git push -u origin main
 
 ### جابه‌جایی فایل‌های حجیم (بدون git)
 
-برای وقتی که فقط کد از گیت می‌آید و مدل/ویل/سکرت را باید جدا ببری:
+برای وقتی که فقط کد از گیت می‌آید و مدل/ویل/مدیا را باید جدا ببری:
 
 ```bash
-./make-data-bundle.sh                  # models + wheels + config + archive
-./make-data-bundle.sh --with-clips     # + clips/
-./make-data-bundle.sh --out /media/usb # مسیر خروجی
+./move.sh backup                      # models + wheels + data
+./move.sh backup --with-secrets       # + .env، cookies، ig_settings
+./move.sh backup --with-media         # + clips/ و downloads/
 ```
 
-خروجی `ig-clip-tools-data-<stamp>.tar.zst` به‌همراه `.sha256` است. روی مقصد بعد از clone:
+خروجی یک tar ساده (بدون فشرده‌سازی) در پوشه‌ی والد پروژه است:
+`ig-clip-tools-backup-<stamp>.tar`. روی مقصد بعد از clone:
 
 ```bash
-./restore-data-bundle.sh ../ig-clip-tools-data-<stamp>.tar.zst --dry-run
-./restore-data-bundle.sh ../ig-clip-tools-data-<stamp>.tar.zst
+./move.sh restore ../ig-clip-tools-backup-<stamp>.tar
 ```
 
-- اول sha256 کل بسته، بعد sha256 تک‌تک فایل‌ها چک می‌شود.
-- فایل موجود دست نمی‌خورد مگر `--force`.
-- بسته `.env` و `config/cookies.txt` دارد؛ آپلودش نکن.
-- روی LAN از `scp`/`rsync` استفاده کن؛ WireGuard ترافیک مصرف می‌کند.
+- پیش‌فرض فقط چیزهای لازم برای اجرا را می‌برد: مدل‌ها، `vendor/wheels` و `data/`.
+- `.env` و کوکی‌ها فقط با `--with-secrets` می‌روند؛ کلیپ‌ها و دانلودها فقط با `--with-media`.
+- فشرده‌سازی ندارد؛ حجم تقریباً برابر مدل‌هاست (~۹۳۵ مگ). برای انتقال روی LAN از
+  `scp`/`rsync` استفاده کن؛ WireGuard ترافیک مصرف می‌کند.
+- restore قبل از باز کردن، معتبر بودن tar و امن بودن مسیرها را چک می‌کند.
 
 ## ابزارها
 
